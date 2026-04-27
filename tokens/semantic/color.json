@@ -1,0 +1,94 @@
+{
+  "color": {
+    "semantic": {
+      "background": {
+        "$type": "color",
+        "default":  { "$value": "{color.neutral.0}" },
+        "subtle":   { "$value": "{color.neutral.50}" },
+        "muted":    { "$value": "{color.neutral.100}" },
+        "emphasis": { "$value": "{color.neutral.800}" },
+        "inverse":  { "$value": "{color.neutral.950}" }
+      },
+      "foreground": {
+        "$type": "color",
+        "default":   { "$value": "{color.neutral.900}" },
+        "subtle":    { "$value": "{color.neutral.600}" },
+        "muted":     { "$value": "{color.neutral.400}" },
+        "disabled":  { "$value": "{color.neutral.300}" },
+        "inverse":   { "$value": "{color.neutral.0}" },
+        "on-brand":  { "$value": "{color.neutral.0}" }
+      },
+      "border": {
+        "$type": "color",
+        "default": { "$value": "{color.neutral.200}" },
+        "subtle":  { "$value": "{color.neutral.100}" },
+        "strong":  { "$value": "{color.neutral.300}" },
+        "focus":   { "$value": "{color.brand.500}" },
+        "input":   { "$value": "{color.neutral.200}" }
+      },
+      "brand": {
+        "$type": "color",
+        "default":    { "$value": "{color.brand.500}" },
+        "hover":      { "$value": "{color.brand.600}" },
+        "active":     { "$value": "{color.brand.700}" },
+        "subtle":     { "$value": "{color.brand.50}" },
+        "muted":      { "$value": "{color.brand.100}" },
+        "foreground": { "$value": "{color.neutral.0}" }
+      },
+      "success": {
+        "$type": "color",
+        "default":    { "$value": "{color.success.500}" },
+        "hover":      { "$value": "{color.success.600}" },
+        "subtle":     { "$value": "{color.success.50}" },
+        "foreground": { "$value": "{color.success.700}" },
+        "border":     { "$value": "{color.success.200}" }
+      },
+      "warning": {
+        "$type": "color",
+        "default":    { "$value": "{color.warning.500}" },
+        "hover":      { "$value": "{color.warning.600}" },
+        "subtle":     { "$value": "{color.warning.50}" },
+        "foreground": { "$value": "{color.warning.700}" },
+        "border":     { "$value": "{color.warning.200}" }
+      },
+      "error": {
+        "$type": "color",
+        "default":    { "$value": "{color.error.500}" },
+        "hover":      { "$value": "{color.error.600}" },
+        "subtle":     { "$value": "{color.error.50}" },
+        "foreground": { "$value": "{color.error.700}" },
+        "border":     { "$value": "{color.error.200}" }
+      },
+      "info": {
+        "$type": "color",
+        "default":    { "$value": "{color.info.500}" },
+        "hover":      { "$value": "{color.info.600}" },
+        "subtle":     { "$value": "{color.info.50}" },
+        "foreground": { "$value": "{color.info.700}" },
+        "border":     { "$value": "{color.info.200}" }
+      }
+    },
+    "shadcn": {
+      "$description": "Mapping sang shadcn/ui CSS variables — dùng khi config shadcn theme",
+      "background":           { "$value": "{color.semantic.background.default}",   "$type": "color" },
+      "foreground":           { "$value": "{color.semantic.foreground.default}",    "$type": "color" },
+      "primary":              { "$value": "{color.semantic.brand.default}",         "$type": "color" },
+      "primary-foreground":   { "$value": "{color.semantic.brand.foreground}",      "$type": "color" },
+      "secondary":            { "$value": "{color.semantic.background.muted}",      "$type": "color" },
+      "secondary-foreground": { "$value": "{color.semantic.foreground.default}",    "$type": "color" },
+      "muted":                { "$value": "{color.semantic.background.muted}",      "$type": "color" },
+      "muted-foreground":     { "$value": "{color.semantic.foreground.subtle}",     "$type": "color" },
+      "accent":               { "$value": "{color.semantic.brand.subtle}",          "$type": "color" },
+      "accent-foreground":    { "$value": "{color.semantic.brand.default}",         "$type": "color" },
+      "destructive":          { "$value": "{color.semantic.error.default}",         "$type": "color" },
+      "destructive-foreground":{ "$value": "{color.semantic.error.foreground}",     "$type": "color" },
+      "border":               { "$value": "{color.semantic.border.default}",        "$type": "color" },
+      "input":                { "$value": "{color.semantic.border.input}",          "$type": "color" },
+      "ring":                 { "$value": "{color.semantic.border.focus}",          "$type": "color" },
+      "card":                 { "$value": "{color.semantic.background.default}",    "$type": "color" },
+      "card-foreground":      { "$value": "{color.semantic.foreground.default}",    "$type": "color" },
+      "popover":              { "$value": "{color.semantic.background.default}",    "$type": "color" },
+      "popover-foreground":   { "$value": "{color.semantic.foreground.default}",    "$type": "color" }
+    }
+  }
+}
