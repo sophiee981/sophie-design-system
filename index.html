@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sophie Design System — Tokens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #0052FF;
+      --brand-hover: #0042CC;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-subtle: #64748B;
+      --text-muted: #94A3B8;
+      --sidebar-w: 220px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    aside {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      padding: 24px 0;
+      overflow-y: auto;
+      z-index: 10;
+    }
+
+    .logo {
+      padding: 0 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-face-svg {
+      display: block;
+      width: 64px;
+      height: auto;
+      margin-bottom: 10px;
+      cursor: none;
+    }
+
+    .logo h1 { font-size: 13px; font-weight: 600; color: var(--text); }
+    .logo p  { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    nav { padding: 16px 0; }
+
+    nav a {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 20px;
+      font-size: 13px;
+      color: var(--text-subtle);
+      text-decoration: none;
+      border-radius: 0;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+
+    nav a:hover { background: var(--bg); color: var(--text); }
+    nav a.active { background: #EEF3FF; color: var(--brand); font-weight: 500; }
+
+    nav .section-label {
+      padding: 16px 20px 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* MAIN */
+    main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 48px;
+      max-width: 1200px;
+    }
+
+    .page-header {
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .page-header p {
+      font-size: 14px;
+      color: var(--text-subtle);
+      margin-top: 6px;
+    }
+
+    /* SECTIONS */
+    section { margin-bottom: 64px; scroll-margin-top: 32px; }
+
+    section h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+
+    /* COLOR SWATCHES */
+    .palette { margin-bottom: 32px; }
+
+    .palette-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+    }
+
+    .swatches { display: flex; gap: 4px; flex-wrap: wrap; }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 80px;
+    }
+
+    .swatch-color {
+      width: 80px;
+      height: 56px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .swatch-step {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
+    .swatch-hex {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* SEMANTIC COLORS */
+    .semantic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .semantic-card {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .semantic-preview {
+      height: 52px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .semantic-info { padding: 10px 12px; }
+
+    .semantic-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .semantic-token {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* TYPOGRAPHY */
+    .type-specimen {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 12px;
+    }
+
+    .type-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .type-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .type-sample {
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* SPACING */
+    .spacing-rows { display: flex; flex-direction: column; gap: 8px; }
+
+    .spacing-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+    }
+
+    .spacing-bar-wrap { flex: 1; }
+
+    .spacing-bar {
+      height: 20px;
+      background: #EEF3FF;
+      border: 1.5px solid var(--brand);
+      border-radius: 3px;
+    }
+
+    .spacing-key {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 48px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spacing-val {
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 48px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* RADIUS */
+    .radius-grid {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .radius-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .radius-box {
+      width: 72px;
+      height: 72px;
+      background: #EEF3FF;
+      border: 2px solid var(--brand);
+    }
+
+    .radius-label { font-size: 11px; font-weight: 600; color: var(--text-subtle); }
+    .radius-val   { font-size: 10px; color: var(--text-muted); }
+
+    /* SHADOW */
+    .shadow-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .shadow-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shadow-box {
+      width: 80px;
+      height: 80px;
+      background: var(--surface);
+      border-radius: 10px;
+    }
+
+    .shadow-label { font-size: 11px; font-weight: 600; color: var(--text-subtle); }
+
+    /* MOTION */
+    .motion-grid { display: flex; flex-direction: column; gap: 12px; }
+
+    .motion-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .motion-dot {
+      width: 12px; height: 12px;
+      background: var(--brand);
+      border-radius: 99px;
+      position: relative;
+    }
+
+    .motion-info { flex: 1; }
+    .motion-key { font-size: 12px; font-weight: 600; color: var(--text); }
+    .motion-val { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* LOADING */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+<aside>
+  <div class="logo">
+    <svg class="logo-face-svg" viewBox="0 0 64 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Back hair body (behind face) -->
+      <path d="M32 13 C17 13 8 22 7 35 C6 48 8 63 9 76 C10 87 12 96 13 104 L21 104 C20 93 19 80 19 68 C18 55 20 43 23 35 C26 27 29 21 32 19 C35 21 38 27 41 35 C44 43 46 55 45 68 C45 80 44 93 43 104 L51 104 C52 96 54 87 55 76 C56 63 58 48 57 35 C56 22 47 13 32 13Z" fill="#1C0D04"/>
+
+      <!-- Face -->
+      <ellipse cx="32" cy="51" rx="20" ry="23" fill="#FDDBB4" stroke="#1C0D04" stroke-width="1.5"/>
+
+      <!-- Front hair / bangs (over forehead) -->
+      <path d="M12 34 C13 21 19 14 32 12 C45 14 51 21 52 34 C47 25 41 20 32 18 C23 20 17 25 12 34Z" fill="#1C0D04"/>
+      <!-- Hair highlight strand -->
+      <path d="M14 34 C17 25 21 19 27 16" stroke="#3D1F08" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.5"/>
+
+      <!-- Left ear -->
+      <path d="M12 50 C9 49 8 53 9 57 C10 60 12 60 12 58" fill="#FDDBB4" stroke="#1C0D04" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Right ear -->
+      <path d="M52 50 C55 49 56 53 55 57 C54 60 52 60 52 58" fill="#FDDBB4" stroke="#1C0D04" stroke-width="1.2" stroke-linecap="round"/>
+
+      <!-- Left eyebrow -->
+      <path d="M18 43 Q21 40 26 40.5" stroke="#1C0D04" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      <!-- Right eyebrow -->
+      <path d="M38 40.5 Q43 40 46 43" stroke="#1C0D04" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+      <!-- Left eye white -->
+      <ellipse cx="23" cy="48" rx="4.5" ry="4" fill="white" stroke="#1C0D04" stroke-width="1.2"/>
+      <!-- Left pupil -->
+      <circle id="pupil-left" cx="23" cy="48" r="2" fill="#1C0D04"/>
+      <circle cx="23.9" cy="47.1" r="0.65" fill="white"/>
+
+      <!-- Right eye white -->
+      <ellipse cx="41" cy="48" rx="4.5" ry="4" fill="white" stroke="#1C0D04" stroke-width="1.2"/>
+      <!-- Right pupil -->
+      <circle id="pupil-right" cx="41" cy="48" r="2" fill="#1C0D04"/>
+      <circle cx="41.9" cy="47.1" r="0.65" fill="white"/>
+
+      <!-- Nose (subtle) -->
+      <path d="M30 56 C30 58 31 59 32 59 C33 59 34 58 34 56" stroke="#CC8855" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+
+      <!-- Smile -->
+      <path d="M23 65 C25 71 29 73 32 73 C35 73 39 71 41 65" stroke="#1C0D04" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+      <!-- Cheek blush left -->
+      <ellipse cx="16" cy="59" rx="5" ry="2.8" fill="#FFB3C6" opacity="0.42"/>
+      <!-- Cheek blush right -->
+      <ellipse cx="48" cy="59" rx="5" ry="2.8" fill="#FFB3C6" opacity="0.42"/>
+
+      <!-- Long hair strand details -->
+      <path d="M9 52 C7 65 7 80 8 93 C9 99 11 102 13 104" stroke="#2E1206" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M55 52 C57 65 57 80 56 93 C55 99 53 102 51 104" stroke="#2E1206" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    </svg>
+    <h1>Design System</h1>
+    <p>Tokens v0.1</p>
+  </div>
+  <nav>
+    <div class="section-label">Primitive</div>
+    <a href="#colors" onclick="setActive(this)">🎨 Colors</a>
+    <a href="#typography" onclick="setActive(this)">✏️ Typography</a>
+    <a href="#spacing" onclick="setActive(this)">📐 Spacing</a>
+    <a href="#radius" onclick="setActive(this)">⬜ Radius</a>
+    <a href="#shadow" onclick="setActive(this)">🌓 Shadow</a>
+    <a href="#motion" onclick="setActive(this)">⚡ Motion</a>
+    <div class="section-label">Semantic</div>
+    <a href="#semantic-colors" onclick="setActive(this)">🖌 Semantic Colors</a>
+    <a href="#semantic-type" onclick="setActive(this)">📝 Semantic Type</a>
+  </nav>
+</aside>
+
+<main>
+  <div class="page-header">
+    <h2>Design Tokens</h2>
+    <p>Source of truth cho màu sắc, typography, spacing và các giá trị visual của Sophie Design System.</p>
+  </div>
+
+  <div id="content">
+    <div class="loading">Đang tải tokens...</div>
+  </div>
+</main>
+
+<script>
+function setActive(el) {
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Eye tracking
+function movePupil(id, cx, cy, mx, my, maxDist) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const dx = mx - cx;
+  const dy = my - cy;
+  const dist = Math.sqrt(dx * dx + dy * dy);
+  if (dist === 0) return;
+  const travel = Math.min(dist / 18, maxDist);
+  const angle = Math.atan2(dy, dx);
+  el.setAttribute('cx', cx + Math.cos(angle) * travel);
+  el.setAttribute('cy', cy + Math.sin(angle) * travel);
+}
+
+document.addEventListener('mousemove', (e) => {
+  const svg = document.querySelector('.logo-face-svg');
+  if (!svg) return;
+  const rect = svg.getBoundingClientRect();
+  const scaleX = 64 / rect.width;
+  const scaleY = 104 / rect.height;
+  const mx = (e.clientX - rect.left) * scaleX;
+  const my = (e.clientY - rect.top) * scaleY;
+  movePupil('pupil-left',  23, 48, mx, my, 1.8);
+  movePupil('pupil-right', 41, 48, mx, my, 1.8);
+});
+
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `${r}, ${g}, ${b}`;
+}
+
+function luminance(hex) {
+  const r = parseInt(hex.slice(1,3),16)/255;
+  const g = parseInt(hex.slice(3,5),16)/255;
+  const b = parseInt(hex.slice(5,7),16)/255;
+  return 0.2126*r + 0.7152*g + 0.0722*b;
+}
+
+function textOnBg(hex) {
+  return luminance(hex) > 0.4 ? '#0F172A' : '#FFFFFF';
+}
+
+async function loadTokens() {
+  const [primColor, primType, primSpacing, primRadius, primShadow, primMotion, semColor, semType] = await Promise.all([
+    fetch('tokens/primitive/color.json').then(r => r.json()),
+    fetch('tokens/primitive/typography.json').then(r => r.json()),
+    fetch('tokens/primitive/spacing.json').then(r => r.json()),
+    fetch('tokens/primitive/radius.json').then(r => r.json()),
+    fetch('tokens/primitive/shadow.json').then(r => r.json()),
+    fetch('tokens/primitive/motion.json').then(r => r.json()),
+    fetch('tokens/semantic/color.json').then(r => r.json()),
+    fetch('tokens/semantic/typography.json').then(r => r.json()),
+  ]);
+
+  return { primColor, primType, primSpacing, primRadius, primShadow, primMotion, semColor, semType };
+}
+
+function renderPalette(name, tokens) {
+  const entries = Object.entries(tokens).filter(([k]) => k !== '$type');
+  const swatches = entries.map(([step, obj]) => {
+    const hex = obj.$value;
+    return `
+      <div class="swatch">
+        <div class="swatch-color" style="background:${hex}"></div>
+        <div class="swatch-step">${step}</div>
+        <div class="swatch-hex">${hex}</div>
+      </div>`;
+  }).join('');
+  return `
+    <div class="palette">
+      <div class="palette-label">${name.charAt(0).toUpperCase() + name.slice(1)}</div>
+      <div class="swatches">${swatches}</div>
+    </div>`;
+}
+
+function renderSemanticColors(semColor) {
+  const semantic = semColor.color.semantic;
+  let html = '';
+  for (const [group, tokens] of Object.entries(semantic)) {
+    const entries = Object.entries(tokens).filter(([k]) => k !== '$type' && k !== '$description');
+    const cards = entries.map(([variant, obj]) => {
+      const hex = obj.$value.replace(/{([^}]+)}/g, (_, path) => {
+        const parts = path.split('.');
+        let cur = semColor;
+        try { cur = semColor; const primPath = path; return resolvePrimToken(primPath); }
+        catch { return '#E2E8F0'; }
+      });
+      return `
+        <div class="semantic-card">
+          <div class="semantic-preview" style="background:${resolveRef(obj.$value, semColor)}"></div>
+          <div class="semantic-info">
+            <div class="semantic-name">${variant}</div>
+            <div class="semantic-token">color/semantic/${group}/${variant}</div>
+          </div>
+        </div>`;
+    }).join('');
+    html += `
+      <div style="margin-bottom:28px">
+        <div class="palette-label">${group.charAt(0).toUpperCase() + group.slice(1)}</div>
+        <div class="semantic-grid">${cards}</div>
+      </div>`;
+  }
+  return html;
+}
+
+const primColorCache = {};
+function resolveRef(ref, semColor) {
+  if (!ref.startsWith('{')) return ref;
+  const path = ref.slice(1,-1).split('.');
+  let cur = semColor;
+  for (const p of path) { cur = cur?.[p]; if (!cur) return '#E2E8F0'; }
+  const val = cur.$value;
+  if (val && val.startsWith('{')) return resolveRef(val, semColor);
+  return val || '#E2E8F0';
+}
+
+function renderTypography(semType) {
+  const categories = semType.typography.semantic;
+  const SAMPLE_TEXT = {
+    display: 'The quick brown fox',
+    heading: 'Design systems at scale',
+    body: 'A design system is a collection of reusable components guided by clear standards.',
+    label: 'Button label',
+    code: 'const token = "color/brand/500"'
+  };
+
+  return Object.entries(categories).map(([cat, sizes]) => {
+    const specimens = Object.entries(sizes).map(([size, obj]) => {
+      const v = obj.$value;
+      const fs = v.fontSize?.replace(/{[^}]+}/g, s => {
+        const key = s.slice(1,-1).split('.').pop();
+        const sizes = { '2xs':'10px','xs':'12px','sm':'14px','md':'16px','lg':'18px','xl':'20px','2xl':'24px','3xl':'30px','4xl':'36px','5xl':'48px','6xl':'60px','7xl':'72px' };
+        return sizes[key] || '16px';
+      });
+      const fw = v.fontWeight?.replace(/{[^}]+}/g, s => {
+        const key = s.slice(1,-1).split('.').pop();
+        const weights = { regular:'400', medium:'500', semibold:'600', bold:'700' };
+        return weights[key] || '400';
+      });
+      const lh = v.lineHeight?.replace(/{[^}]+}/g, s => {
+        const key = s.slice(1,-1).split('.').pop();
+        const lhs = { none:'1', tight:'1.25', snug:'1.375', normal:'1.5', relaxed:'1.625', loose:'2' };
+        return lhs[key] || '1.5';
+      });
+      const ls = v.letterSpacing?.replace(/{[^}]+}/g, s => {
+        const key = s.slice(1,-1).split('.').pop();
+        const lss = { tighter:'-0.05em', tight:'-0.025em', normal:'0em', wide:'0.025em', wider:'0.05em', widest:'0.1em' };
+        return lss[key] || '0em';
+      });
+      const isMono = cat === 'code';
+      return `
+        <div class="type-specimen">
+          <div class="type-meta">
+            <span class="type-tag">${cat}/${size}</span>
+            <span class="type-tag">${fs} / ${fw} / lh ${lh}</span>
+          </div>
+          <div class="type-sample" style="font-size:${fs};font-weight:${fw};line-height:${lh};letter-spacing:${ls || '0em'};font-family:${isMono ? "'Courier New', monospace" : "'Inter', sans-serif"}">
+            ${SAMPLE_TEXT[cat] || 'Sample text'}
+          </div>
+        </div>`;
+    }).join('');
+    return `<div style="margin-bottom:32px"><div class="palette-label">${cat.charAt(0).toUpperCase()+cat.slice(1)}</div>${specimens}</div>`;
+  }).join('');
+}
+
+function renderSpacing(data) {
+  const entries = Object.entries(data.spacing.base);
+  const maxPx = parseInt(entries[entries.length-1][1].$value);
+  return `<div class="spacing-rows">${entries.slice(0,20).map(([key, obj]) => {
+    const px = parseInt(obj.$value) || 0;
+    const pct = Math.min((px / 128) * 100, 100);
+    return `
+      <div class="spacing-row">
+        <div class="spacing-key">spacing/${key}</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:${Math.max(pct,2)}%"></div>
+        </div>
+        <div class="spacing-val">${obj.$value}</div>
+      </div>`;
+  }).join('')}</div>`;
+}
+
+function renderRadius(data) {
+  const entries = Object.entries(data.radius.base);
+  return `<div class="radius-grid">${entries.map(([key, obj]) => {
+    const val = obj.$value === '9999px' ? '9999px' : obj.$value;
+    const display = parseInt(val) > 24 ? '50%' : val;
+    return `
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:${display}"></div>
+        <div class="radius-label">${key}</div>
+        <div class="radius-val">${obj.$value}</div>
+      </div>`;
+  }).join('')}</div>`;
+}
+
+function renderShadow(data) {
+  const base = Object.entries(data.shadow.base);
+  const brand = Object.entries(data.shadow.brand);
+  const renderGroup = (entries, label) => `
+    <div style="margin-bottom:24px">
+      <div class="palette-label">${label}</div>
+      <div class="shadow-grid">
+        ${entries.filter(([k]) => k !== '$type').map(([key, obj]) => `
+          <div class="shadow-item">
+            <div class="shadow-box" style="box-shadow:${obj.$value === 'none' ? 'none' : obj.$value}; border: ${obj.$value === 'none' ? '1px solid #E2E8F0' : 'none'}"></div>
+            <div class="shadow-label">${key}</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  return renderGroup(base, 'Base') + renderGroup(brand, 'Brand');
+}
+
+function renderMotion(data) {
+  const durations = Object.entries(data.motion.duration).filter(([k]) => k !== '$type');
+  const easings   = Object.entries(data.motion.easing).filter(([k]) => k !== '$type');
+  return `
+    <div style="margin-bottom:28px">
+      <div class="palette-label">Duration</div>
+      <div class="motion-grid">
+        ${durations.map(([key, obj]) => `
+          <div class="motion-row">
+            <div class="motion-info">
+              <div class="motion-key">motion/duration/${key}</div>
+              <div class="motion-val">${obj.$value}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <div class="palette-label">Easing</div>
+      <div class="motion-grid">
+        ${easings.map(([key, obj]) => `
+          <div class="motion-row">
+            <div class="motion-info">
+              <div class="motion-key">motion/easing/${key}</div>
+              <div class="motion-val">${obj.$value}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+async function render() {
+  const { primColor, primType, primSpacing, primRadius, primShadow, primMotion, semColor, semType } = await loadTokens();
+
+  const colors = primColor.color;
+  const colorPalettes = Object.entries(colors)
+    .map(([name, tokens]) => renderPalette(name, tokens))
+    .join('');
+
+  document.getElementById('content').innerHTML = `
+    <section id="colors">
+      <h3>Primitive Colors</h3>
+      ${colorPalettes}
+    </section>
+
+    <section id="semantic-colors">
+      <h3>Semantic Colors</h3>
+      ${renderSemanticColors(semColor)}
+    </section>
+
+    <section id="typography">
+      <h3>Primitive Typography Scale</h3>
+      <div style="display:flex;gap:32px;flex-wrap:wrap;margin-bottom:32px">
+        ${Object.entries(primType.typography.font.size).map(([k,v])=>`
+          <div>
+            <div style="font-size:${v.$value};font-weight:600;line-height:1.2;color:var(--text)">${k}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${v.$value}</div>
+          </div>`).join('')}
+      </div>
+    </section>
+
+    <section id="semantic-type">
+      <h3>Semantic Typography</h3>
+      ${renderTypography(semType)}
+    </section>
+
+    <section id="spacing">
+      <h3>Spacing — 4px Base Grid</h3>
+      ${renderSpacing(primSpacing)}
+    </section>
+
+    <section id="radius">
+      <h3>Border Radius</h3>
+      ${renderRadius(primRadius)}
+    </section>
+
+    <section id="shadow">
+      <h3>Shadow / Elevation</h3>
+      ${renderShadow(primShadow)}
+    </section>
+
+    <section id="motion">
+      <h3>Motion</h3>
+      ${renderMotion(primMotion)}
+    </section>
+  `;
+}
+
+render().catch(err => {
+  document.getElementById('content').innerHTML = `<div class="loading">Lỗi load token: ${err.message}</div>`;
+});
+</script>
+</body>
+</html>
